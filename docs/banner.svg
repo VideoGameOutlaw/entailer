@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="Entailer: a wax seal and a short derivation">
+<rect width="960" height="300" fill="#3a231b"/>
+<rect x="24" y="22" width="912" height="256" rx="6" fill="#fbf4e3"/>
+<rect x="24" y="22" width="5" height="256" fill="#9c1f2b"/><rect x="33" y="22" width="2" height="256" fill="#9c1f2b"/>
+<g stroke="#e6d3a8"><path d="M50 78H920M50 112H920M50 146H920M50 180H920M50 214H920M50 248H920"/></g>
+<g font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#2b1d16">
+<text x="60" y="66" font-size="44" letter-spacing="2">Entailer</text>
+<text x="60" y="104" font-size="19" font-style="italic" fill="#6f5d4b">An SMT solver whose refutations are checked and whose models are evaluated</text>
+<text x="60" y="138" font-size="19">f(f(f(a))) = a</text><text x="330" y="138" font-size="17" fill="#6f5d4b">asserted</text>
+<text x="60" y="172" font-size="19">f(f(f(f(f(a))))) = a</text><text x="330" y="172" font-size="17" fill="#6f5d4b">asserted</text>
+<text x="60" y="206" font-size="19">f(f(a)) = a, f(a) = a</text><text x="330" y="206" font-size="17" fill="#6f5d4b">by congruence</text>
+<text x="60" y="240" font-size="19">f(a) ≠ a</text><text x="330" y="240" font-size="17" fill="#9c1f2b">contradiction: unsat</text>
+</g>
+<path d="M770 190 748 272l26-18 22 18 22-18 26 18-18-82z" fill="#b07d1e"/>
+<path d="M796 92c14 0 23 6 33 11s22 8 26 23c5 10 10 20 6 32-2 14-9 24-19 33s-20 18-34 21c-14 2-28-1-39-9s-24-13-31-25-11-25-6-38 14-23 26-31 22-16 38-17z" fill="#9c1f2b"/>
+<circle cx="797" cy="152" r="43" fill="none" stroke="#fff8ea" stroke-opacity=".45" stroke-width="3"/>
+<text x="797" y="172" font-size="60" text-anchor="middle" fill="#fff8ea" font-family="Georgia, serif">⊨</text>
+</svg>

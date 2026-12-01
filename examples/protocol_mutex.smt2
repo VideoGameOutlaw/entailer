@@ -1,0 +1,25 @@
+; Token ring: exactly one node holds the token; passing it preserves mutual exclusion (inductive step).
+(set-logic UF)
+(declare-sort Node 0)
+(declare-fun next (Node) Node)
+(declare-fun token (Node) Bool)
+(declare-fun token2 (Node) Bool)
+(declare-const from Node)
+(assert (forall ((x Node) (y Node)) (=> (and (token x) (token y)) (= x y))))
+(assert (token from))
+(assert (forall ((x Node)) (= (token2 x) (or (and (token x) (not (= x from))) (= x (next from))))))
+(push)
+(assert (not (forall ((x Node) (y Node)) (=> (and (token2 x) (token2 y)) (= x y)))))
+(check-sat) ; expect unsat
+(pop)
+; Without the uniqueness invariant the step is not inductive.
+(reset)
+(declare-sort Node 0)
+(declare-fun token (Node) Bool)
+(declare-fun token2 (Node) Bool)
+(declare-const from Node) (declare-const to Node)
+(assert (token from))
+(assert (forall ((x Node)) (= (token2 x) (or (and (token x) (not (= x from))) (= x to)))))
+(assert (not (forall ((x Node) (y Node)) (=> (and (token2 x) (token2 y)) (= x y)))))
+(check-sat) ; expect sat
+(get-model)

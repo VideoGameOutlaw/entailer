@@ -1,0 +1,48 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, cxx: g++, flags: "", scale: "0.03" }
+          - { os: ubuntu-24.04, cxx: clang++, flags: "", scale: "0.03" }
+          - { os: ubuntu-24.04, cxx: clang++, flags: "-O1 -g1 -fsanitize=address,undefined -fno-sanitize-recover=undefined", scale: "0.008" }
+          - { os: macos-15, cxx: clang++, flags: "", scale: "0.03" }
+    runs-on: ${{ matrix.os }}
+    env:
+      TMO: "900"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: build
+        run: |
+          cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
+          cmake --build build -j 3
+      - run: python3 tests/examples_test.py
+      - run: python3 tests/fuzz.py ${{ matrix.scale }} 41
+      - run: python3 tests/proof_test.py 15 42
+      - run: python3 tests/fp_test.py 0.02 43
+      - run: python3 tests/meta_test.py 0.05 44
+      - run: python3 tests/horn_test.py 300 45
+  planted:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/planted_bugs.py
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: CXX=g++ sh scripts/build.sh
+      - run: npm ci && npm test
+        working-directory: web
+      - run: |
+          npm install --no-save playwright@1.65.0
+          npx playwright install --with-deps chromium
+          node e2e/page.spec.mjs
+        working-directory: web

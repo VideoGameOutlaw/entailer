@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entailer</title>
+<meta name="description" content="An SMT solver seen from the bench: congruence classes, simplex, implication graphs, e-graphs and checked proofs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='11' fill='%239c1f2b'/%3E%3Cpath d='M11 22 8 31l5-3 3 3 3-3 5 3-3-9z' fill='%23b07d1e'/%3E%3Ctext x='16' y='19' font-size='14' text-anchor='middle' fill='%23fff8ea' font-family='Georgia'%3E%E2%8A%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the hearing</a>
+<header>
+  <svg viewBox="0 0 64 84" aria-hidden="true"><path d="M18 46 10 82l12-9 10 9 10-9 12 9-8-36z" fill="#b07d1e"/><path d="M32 46 26 80l6 2 6-2z" fill="#8a5f12"/><path d="M32 3c6 0 9 3 13 5 5 2 9 5 11 10 2 4 4 8 3 13-1 6-4 9-8 13s-8 8-14 9c-6 1-11 0-16-3S11 42 8 37 4 27 6 21s6-9 11-12 9-6 15-6z" fill="#9c1f2b"/><circle cx="32" cy="28" r="18" fill="none" stroke="#fff8ea" stroke-opacity=".45" stroke-width="1.5"/><text x="32" y="37" font-size="27" text-anchor="middle" fill="#fff8ea" font-family="Georgia, serif">⊨</text></svg>
+  <div>
+    <h1>Entailer</h1>
+    <p>An SMT solver heard in open court. Watch theories argue, then inspect the sealed record.</p>
+  </div>
+</header>
+<main>
+  <div id="tabs" role="tablist" aria-label="Hearings"></div>
+  <section id="panel" role="tabpanel" tabindex="-1"></section>
+</main>
+<footer>The page runs a small independent core in TypeScript. The full solver and its checker are C++ programs in <a href="https://github.com/VideoGameOutlaw/entailer">the repository</a>.</footer>
+<script type="module" src="dist/main.js"></script>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</body>
+</html>
